@@ -1,0 +1,24 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: default-pod-reader
+  namespace: default # (중요) 권한이 적용될 네임스페이스는 'default'입니다.
+rules:
+- apiGroups: [""] # Core API 그룹
+  resources: ["pods"]
+  verbs: ["get", "list", "watch"] # 파이썬 코드가 요청한 'list' 권한 부여
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: bind-default-sa-to-default-reader
+  namespace: default # (중요) RoleBinding도 'default' 네임스페이스에 생성합니다.
+subjects:
+- kind: ServiceAccount
+  name: default # (중요) 권한을 받을 주체(Subject)의 이름
+  namespace: default # (★핵심) 이 SA가 'default' 네임스페이스에 있음을 명시
+roleRef:
+  kind: Role
+  name: default-pod-reader # 위에서 생성한 'Role'의 이름
+  apiGroup: rbac.authorization.k8s.io
+

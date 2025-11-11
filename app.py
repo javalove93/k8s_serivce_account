@@ -24,9 +24,9 @@ def hello():
 
 
 @app.route('/get-pods')
-def get_pods_in_dev():
+def get_pods_in_default():
     """
-    K8s API 서버에 'dev' 네임스페이스의 파드 목록을 요청합니다.
+    K8s API 서버에 'default' 네임스페이스의 파드 목록을 요청합니다.
     """
     # 1. 'default' SA의 토큰을 파일에서 읽어옵니다.
     try:
@@ -40,8 +40,8 @@ def get_pods_in_dev():
         "Authorization": f"Bearer {token}"
     }
 
-    # 3. 'dev' 네임스페이스의 파드 목록을 요청하는 API 엔드포인트
-    target_url = f"{APISERVER_URL}/api/v1/namespaces/dev/pods"
+    # 3. 'default' 네임스페이스의 파드 목록을 요청하는 API 엔드포인트
+    target_url = f"{APISERVER_URL}/api/v1/namespaces/default/pods"
 
     try:
         # 4. API 서버 호출 (SSL 검증을 위해 ca.crt 사용)
